@@ -254,6 +254,7 @@ input.bad,select.bad,textarea.bad{border-color:var(--bad);border-width:2px}
 <div id="chk_out" aria-live="polite"></div></details>
 <div class="cap" id="cap"><b>We're at capacity right now.</b> Your Ask is saved and we'll reach you.</div>
 <div class="card" id="formbox" style="margin-top:12px">
+<div class="card" id="editbar" style="display:none;border:2px solid var(--cplum);margin-bottom:8px"></div>
 <div class="prog" aria-hidden="true"><div id="a_bar"></div></div><p class="note" id="a_stepnote" role="status">Step 1 of 3: About you</p>
 <div class="card" id="cfreq" style="display:none;border:2px solid var(--cplum);margin-bottom:8px"><b>You are requesting a crowdfund.</b> Fill in your Ask below. After you send it, you will add the details for your crowdfund. Nothing goes public until a coordinator has checked it and you have agreed. <button type="button" class="btn out" style="padding:6px 12px;margin-top:8px" onclick="cancelCfReq()">Cancel</button></div>
 <p class="note"><span class="req">*</span> means required</p>
@@ -264,14 +265,26 @@ input.bad,select.bad,textarea.bad{border-color:var(--bad);border-width:2px}
 <label for="a_heard">How did you hear about Wonders?</label><select id="a_heard" class="heard"></select>
 <label for="a_school">School</label><select id="a_school" onchange="schoolChanged()"></select>
 <div id="a_other_box" style="display:none"><label for="a_other">Which school?</label><input id="a_other"></div>
-<label for="a_level">Level</label><select id="a_level"><option>100</option><option>200</option><option>300</option><option>400</option><option>500</option><option>Postgraduate</option></select>
 <div class="row"><button class="btn gold" type="button" id="a_next" onclick="askNext()">Next</button></div>
 </div>
 <div class="step" id="a_s2" style="display:none">
+<label for="a_level">Level <span class="req">*</span></label><select id="a_level"><option value="">Choose your level</option><option>100</option><option>200</option><option>300</option><option>400</option><option>500</option><option>Postgraduate</option></select>
 <label for="a_need">What do you need? <span class="req">*</span></label><select id="a_need" onchange="renderNeed()"><option value="">Choose one</option><option>Data</option><option>Transport</option><option>A meal or food for a few days</option><option>A manual</option><option>Textbook(s)</option><option>Clothing</option><option>Food for several weeks</option><option>School fees</option><option>Medical or healthcare</option><option>Rent</option><option>Something else</option></select>
 <div id="a_fields"></div>
-<label for="a_story">In a few lines, tell us what is going on</label><textarea id="a_story" rows="3"></textarea>
-<div class="row"><button class="btn out" type="button" onclick="askStep(1)">Back</button><button class="btn gold" type="button" id="a_review_btn" onclick="askReview()">Review my Ask</button></div>
+<h3 style="margin-top:16px">The money</h3>
+<label for="a_amt">Amount needed for this request (naira) <span class="req">*</span></label><input id="a_amt" inputmode="numeric" placeholder="e.g. 15000">
+<label for="a_have">Amount you already have (naira) <span class="req">*</span></label><input id="a_have" inputmode="numeric" placeholder="Put 0 if nothing">
+<label for="a_wond">Amount you need Wonders to help with (naira) <span class="req">*</span></label><input id="a_wond" inputmode="numeric">
+<p class="note" id="a_amt_note" aria-live="polite"></p>
+<label for="a_story">In a few lines, tell us what is going on <span class="req">*</span></label><textarea id="a_story" rows="4" placeholder="Tell us what happened and why you need this now"></textarea>
+<label for="a_os">Are you expecting money from any other source? <span class="req">*</span></label><select id="a_os" onchange="osChanged()"><option value="">Choose one</option><option>Yes</option><option>No</option></select>
+<div id="a_os_box" style="display:none">
+<label for="a_osfrom">Where is it coming from? <span class="req">*</span></label><input id="a_osfrom" placeholder="e.g. family, scholarship, church">
+<label for="a_ossure">How sure are you that it will come? (1 = not sure, 10 = certain) <span class="req">*</span></label><select id="a_ossure"><option value="">Choose a number</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select>
+<label for="a_osexp">How much are you expecting? (naira) <span class="req">*</span></label><input id="a_osexp" inputmode="numeric">
+<label for="a_osstill">If you get it, how much would you still need from Wonders? (naira) <span class="req">*</span></label><input id="a_osstill" inputmode="numeric">
+</div>
+<div class="row"><button class="btn out" type="button" id="a_back2" onclick="askStep(1)">Back</button><button class="btn gold" type="button" id="a_review_btn" onclick="askReview()">Review my Ask</button></div>
 </div>
 <div class="step" id="a_s3" style="display:none">
 <h3>Please check your details</h3>
@@ -297,13 +310,14 @@ input.bad,select.bad,textarea.bad{border-color:var(--bad);border-width:2px}
 <h1>You asked, and that's the first step.</h1>
 <div class="card" id="cfnext" style="display:none;border:2px solid var(--cplum)"><b>Next step for your crowdfund</b><p>Add the details for your crowdfund. Nothing goes public until a coordinator has checked it and you have agreed.</p><button class="btn gold" id="cfnextbtn">Add my crowdfund details</button></div>
 <div class="card"><b>Reference: <span id="ref"></span></b><p class="note">Screenshot this to keep it. We also emailed it to you.</p></div>
+<div class="card" id="edit_note"><b>You can edit your Ask for the next 24 hours</b><p>We emailed you a copy with an <b>Edit my Ask</b> button. Until the 24 hours are over, you cannot send another Ask on this website. To send a new Ask, please email <a href="mailto:wondersfoundationng@gmail.com">wondersfoundationng@gmail.com</a>.</p></div>
 <div class="card" id="verify_done"></div>
 <p class="note">A coordinator will reply as soon as they can. You can check where your Ask is any time with your reference.</p>
 <p class="note"><b>Emergency?</b> WhatsApp the word EMERGENCY to <b id="emno2">09075942734</b>.</p>
 <div class="card" style="margin-top:16px"><h3>The Asking Confession</h3><div class="quote" style="margin:8px 0">Asking is not weakness, it is how a family works; my need is not my identity, my dream is.</div>
 <p>Download it and post it on your WhatsApp status, so another student knows it is okay to ask.</p>
 <div class="row" style="margin:10px 0 0"><button class="btn gold" onclick="downloadCard('ask')">Download confession card</button><button class="btn out" onclick="shareAsk()">Share on your status or story</button></div></div>
-<div class="row"><a class="btn out" id="tgdone" target="_blank" rel="noopener">Join the Wonders community on Telegram</a><button class="btn out" onclick="resetAsk()">Send another Ask</button></div>
+<div class="row"><a class="btn out" id="tgdone" target="_blank" rel="noopener">Join the Wonders community on Telegram</a></div>
 </div></section>
 
 <section class="view" id="crowd">
@@ -659,7 +673,9 @@ function downloadCard(kind) { const cd = CARDS[kind] || CARDS.give; cardBlob(kin
 /* ===== Ask ===== */
 const needs = [["🍲","Food"],["🚌","Transport"],["📶","Data"],["📚","Manuals"],["👕","Clothing"],["🩺","Healthcare"],["🎓","School fees"],["🚨","Emergency"],["➕","Other"]];
 $('#needs').append(...needs.map(([i, n]) => h('div', {class: 'need'}, h('span', {'aria-hidden': 'true'}, i), n)));
-const NF = {'Data':[['Which network?','MTN, Airtel, Glo or 9mobile'],['Phone number to receive the data',''],['What do you need it for?','e.g. online classes']],'Transport':[['Where do you travel from?','Your hostel or area'],['Where do you travel to?','e.g. the north gate'],['How many days a week?','e.g. 5'],['How long do you need support for?','e.g. two weeks']],'A manual':[['Course code',''],['Manual title',''],['Price, if you know','In naira'],['Your class rep’s name',''],['Your class rep’s phone number','']],'Textbook(s)':[['Course code(s)',''],['Title and author of each book',''],['Would a used or borrowed copy work?','Yes or no'],['Your class rep’s name',''],['Your class rep’s phone number','']],'Clothing':[['What item(s) do you need?',''],['Size',''],['What is it for?','e.g. a lab coat']],'School fees':[['Your level and session','e.g. 300 level, 2025/2026'],['Balance still to pay, as on your school portal (naira)',''],['How much do you already have towards it? (naira)','Put 0 if nothing',1],['How much do you need Wonders to help with? (naira)','',1],['Does your school allow paying in instalments?','Yes, no or not sure'],['If yes: how much is due next, and by when?','e.g. ₦60,000 by 30 November'],['What will be blocked if you do not pay?','e.g. exams, registration, results'],['Are you getting other support for fees?','e.g. scholarship, bursary, family, none']],'Medical or healthcare':[['What do you need help with?','e.g. hospital bill'],['Name of the hospital or pharmacy',''],['How much is owed, in naira?','']],'Rent':[['How much is owed, in naira?',''],['How much do you already have towards it? (naira)','Put 0 if nothing',1],['How much do you need Wonders to help with? (naira)','',1],['When is it due?','e.g. 15 December'],['What happens if it is not paid?','e.g. a notice to leave'],['What makes this request exceptional?',''],['Have you spoken to your landlord?','Yes or no']],'Something else':[['What do you need, and why does it matter?','']]};
+const REQ = {'Data':['Which network?','Phone number to receive the data','What do you need it for?'],'Transport':['Where do you travel from?','Where do you travel to?','How many days a week?','How long do you need support for?'],'A meal or food for a few days':['How would you like help?'],'Food for several weeks':['How would you like help?','How many weeks?'],'A manual':['Course code','Manual title','Your class rep’s name','Your class rep’s phone number'],'Textbook(s)':['Course code(s)','Title and author of each book','Would a used or borrowed copy work?','Your class rep’s name','Your class rep’s phone number'],'Clothing':['What item(s) do you need?','Size','What is it for?'],'School fees':['Your level and session','Balance still to pay, as on your school portal (naira)','Does your school allow paying in instalments?','What will be blocked if you do not pay?'],'Medical or healthcare':['What do you need help with?','Name of the hospital or pharmacy'],'Rent':['When is it due?','What happens if it is not paid?','What makes this request exceptional?','Have you spoken to your landlord?'],'Something else':['What do you need, and why does it matter?']};
+const NF = {'Data':[['Which network?','MTN, Airtel, Glo or 9mobile'],['Phone number to receive the data',''],['What do you need it for?','e.g. online classes']],'Transport':[['Where do you travel from?','Your hostel or area'],['Where do you travel to?','e.g. the north gate'],['How many days a week?','e.g. 5'],['How long do you need support for?','e.g. two weeks']],'A manual':[['Course code',''],['Manual title',''],['Price, if you know','In naira'],['Your class rep’s name',''],['Your class rep’s phone number','']],'Textbook(s)':[['Course code(s)',''],['Title and author of each book',''],['Would a used or borrowed copy work?','Yes or no'],['Your class rep’s name',''],['Your class rep’s phone number','']],'Clothing':[['What item(s) do you need?',''],['Size',''],['What is it for?','e.g. a lab coat']],'School fees':[['Your level and session','e.g. 300 level, 2025/2026'],['Balance still to pay, as on your school portal (naira)',''],['Does your school allow paying in instalments?','Yes, no or not sure'],['If yes: how much is due next, and by when?','e.g. ₦60,000 by 30 November'],['What will be blocked if you do not pay?','e.g. exams, registration, results']],'Medical or healthcare':[['What do you need help with?','e.g. hospital bill'],['Name of the hospital or pharmacy','']],'Rent':[['When is it due?','e.g. 15 December'],['What happens if it is not paid?','e.g. a notice to leave'],['What makes this request exceptional?',''],['Have you spoken to your landlord?','Yes or no']],'Something else':[['What do you need, and why does it matter?','']]};
+const TEAM_EMAIL = 'wondersfoundationng@gmail.com';
 const ID_DOC = 'a clear photo of your student ID card or your course form, or your matric number';
 const TIER1 = ['Data','Transport','A meal or food for a few days','A manual'];
 /* Keep in step with NEED_DOCS in Code.gs */
@@ -672,21 +688,17 @@ const CROWD = ['School fees','Rent'];
 function foodFields(box, weeks) {
   const star = () => h('span', {class: 'req'}, ' *');
   const sel = h('select', {id: 'fh', 'data-q': 'How would you like help?', 'data-req': '1'}, h('option', {value: ''}, 'Choose one'), ...['Money to buy food', 'Foodstuff bought for me', 'Either is fine'].map(o => h('option', {}, o)));
-  const money = h('div', {style: 'display:none'},
-    h('label', {for: 'fm1'}, 'How much do you need for food? (naira) ', star()), h('input', {id: 'fm1', inputmode: 'numeric', 'data-q': 'Total needed for food (naira)', 'data-req': '1'}),
-    h('label', {for: 'fm2'}, 'How much of that do you already have? (naira) ', star()), h('input', {id: 'fm2', inputmode: 'numeric', 'data-q': 'Already have (naira)', 'data-req': '1', placeholder: 'Put 0 if nothing'}),
-    h('label', {for: 'fm3'}, 'How much do you need Wonders to help with? (naira) ', star()), h('input', {id: 'fm3', inputmode: 'numeric', 'data-q': 'Needed from Wonders (naira)', 'data-req': '1'}));
   const stuff = h('div', {style: 'display:none'}, h('label', {for: 'fi'}, 'Foodstuff you need ', star()), h('textarea', {id: 'fi', rows: '2', 'data-q': 'Foodstuff needed', 'data-req': '1', placeholder: 'e.g. rice, beans, garri, oil, tomatoes'}),
     h('label', {for: 'fl'}, 'Delivery location ', star()), h('input', {id: 'fl', 'data-q': 'Delivery location', 'data-req': '1', placeholder: 'Your hostel, room or area'}));
-  sel.onchange = () => { const v = sel.value; money.style.display = v === 'Money to buy food' || v === 'Either is fine' ? 'block' : 'none'; stuff.style.display = v === 'Foodstuff bought for me' || v === 'Either is fine' ? 'block' : 'none'; };
-  box.append(h('label', {for: 'fh'}, 'How would you like help? ', star()), sel, money, stuff);
-  if (weeks) box.append(h('label', {for: 'fw'}, 'How many weeks?'), h('input', {id: 'fw', 'data-q': 'How many weeks?', placeholder: 'e.g. 3'}));
+  sel.onchange = () => { const v = sel.value; stuff.style.display = v === 'Foodstuff bought for me' || v === 'Either is fine' ? 'block' : 'none'; };
+  box.append(h('label', {for: 'fh'}, 'How would you like help? ', star()), sel, stuff);
+  if (weeks) box.append(h('label', {for: 'fw'}, 'How many weeks? ', star()), h('input', {id: 'fw', 'data-q': 'How many weeks?', 'data-req': '1', placeholder: 'e.g. 3'}));
 }
 function renderNeed() {
   const v = $('#a_need').value, box = $('#a_fields'); box.replaceChildren();
   if (v === 'A meal or food for a few days') foodFields(box, false);
   if (v === 'Food for several weeks') foodFields(box, true);
-  (NF[v] || []).forEach(([l, ph, rq], i) => { const id = 'nf' + i; box.append(h('label', {for: id}, l, rq ? h('span', {class: 'req'}, ' *') : ''), h('input', {id, 'data-q': l, 'data-req': rq ? '1' : null, inputmode: rq ? 'numeric' : null, placeholder: ph})); });
+  (NF[v] || []).forEach(([l, ph], i) => { const id = 'nf' + i, rq = (REQ[v] || []).includes(l); box.append(h('label', {for: id}, l, rq ? h('span', {class: 'req'}, ' *') : ''), h('input', {id, 'data-q': l, 'data-req': rq ? '1' : null, inputmode: /\(naira\)|phone number/i.test(l) ? 'numeric' : null, placeholder: ph})); });
   if (CROWD.includes(v)) box.append(h('div', {class: 'card', style: 'border:2px solid var(--cplum);margin-top:12px'}, h('b', {}, 'How this works for now'), h('br'), 'Your Ask is read like any other. If the amount is very large or the pool is running low, a coordinator may suggest a crowdfund. A crowdfund is shared with donors, so you decide what is shown, and nothing goes public without your agreement.'));
   if (NEED_DOCS[v]) { const vb = h('div', {class: 'card', style: 'margin-top:12px'}); verifyBlock(v, vb); box.append(vb); }
 }
@@ -704,13 +716,13 @@ function schoolChanged() {
   $('#a_other_box').style.display = s.code === 'OTHER' ? 'block' : 'none';
   $('#cap').style.display = s.capacityFull ? 'block' : 'none';
 }
-let crowdReq = false;
+let crowdReq = false, editCtx = null;
 function requestCrowdfund() { $('#askdone').style.display = 'none'; $('#askform').style.display = 'block'; crowdReq = true; $('#cfreq').style.display = 'block'; askStep(1); go('ask'); }
 function cancelCfReq() { crowdReq = false; $('#cfreq').style.display = 'none'; }
 const ASK_STEPS = ['About you', 'Your need', 'Review'];
 function askStep(n) {
   [1, 2, 3].forEach(i => $('#a_s' + i).style.display = i === n ? 'block' : 'none');
-  $('#a_bar').style.width = (n * 33.4) + '%'; $('#a_stepnote').textContent = 'Step ' + n + ' of 3: ' + ASK_STEPS[n - 1];
+  $('#a_bar').style.width = (n * 33.4) + '%'; $('#a_stepnote').textContent = editCtx ? 'Editing your Ask ' + editCtx.ref + (editCtx.left ? ' (about ' + editCtx.left + ' left)' : '') : 'Step ' + n + ' of 3: ' + ASK_STEPS[n - 1];
   $('#a_err').textContent = ''; topNow();
 }
 const shownIn2 = el => { for (let n = el; n && n.id !== 'a_s2'; n = n.parentElement) if (n.style && n.style.display === 'none') return false; return true; };
@@ -725,13 +737,44 @@ function askCheck1() {
   if (otherMissing('a_heard')) return bad('a_heard_other', 'Please tell us how you heard about Wonders.', err);
   return true;
 }
+const numv = v => { const t = String(v == null ? '' : v).replace(/[,\s₦]/g, ''); return t !== '' && /^\d+$/.test(t) ? +t : NaN; };
+function amtNote() {
+  const n = numv($('#a_amt').value), hv = numv($('#a_have').value), w = $('#a_wond');
+  if (!isNaN(n) && !isNaN(hv) && !w.dataset.man) w.value = n >= hv ? String(n - hv) : '';
+  const wv = numv(w.value), o = $('#a_amt_note');
+  if (isNaN(n) || isNaN(hv) || isNaN(wv)) { o.textContent = ''; return; }
+  o.textContent = hv + wv === n ? 'This adds up: ' + naira(hv) + ' + ' + naira(wv) + ' = ' + naira(n) + '.' : 'This does not add up yet: ' + naira(hv) + ' + ' + naira(wv) + ' is ' + naira(hv + wv) + ', but you need ' + naira(n) + '.';
+  osNote();
+}
+function osNote() { const st = $('#a_osstill'), wv = numv($('#a_wond').value), ex = numv($('#a_osexp').value); if (!st.dataset.man && !isNaN(wv) && !isNaN(ex)) st.value = String(Math.max(0, wv - ex)); }
+function osChanged() { $('#a_os_box').style.display = $('#a_os').value === 'Yes' ? 'block' : 'none'; }
+$('#a_amt').addEventListener('input', amtNote); $('#a_have').addEventListener('input', amtNote);
+$('#a_wond').addEventListener('input', () => { $('#a_wond').dataset.man = '1'; amtNote(); });
+$('#a_osexp').addEventListener('input', osNote); $('#a_osstill').addEventListener('input', () => { $('#a_osstill').dataset.man = '1'; });
 function askCheck2() {
   const err = $('#a_err'); err.textContent = ''; clearBads($('#a_s2'));
+  if (!$('#a_level').value) return bad('a_level', 'Please choose your level.', err);
   if (!$('#a_need').value) return bad('a_need', 'Please choose what you need.', err);
   const miss = $$('#a_fields [data-req]').find(i => shownIn2(i) && !i.value.trim());
   if (miss) return bad(miss, 'Please fill in: ' + miss.dataset.q, err);
+  const n = numv($('#a_amt').value), hv = numv($('#a_have').value), wv = numv($('#a_wond').value);
+  if (isNaN(n) || n < 100) return bad('a_amt', 'Please enter the amount you need for this request, in numbers.', err);
+  if (isNaN(hv)) return bad('a_have', 'Please enter the amount you have. Put 0 if nothing.', err);
+  if (isNaN(wv) || wv < 100) return bad('a_wond', 'Please enter the amount you need Wonders to help with.', err);
+  if (hv + wv !== n) return bad('a_wond', 'The amount you have plus the amount you need from Wonders must equal the amount you need.', err);
+  if ($('#a_story').value.trim().length < 20) return bad('a_story', 'Please tell us in a few lines what is going on (at least 20 characters).', err);
+  const os = $('#a_os').value;
+  if (!os) return bad('a_os', 'Please tell us whether you are expecting money from another source.', err);
+  if (os === 'Yes') {
+    if (!$('#a_osfrom').value.trim()) return bad('a_osfrom', 'Please tell us where the other money is coming from.', err);
+    if (!$('#a_ossure').value) return bad('a_ossure', 'Please say how sure you are, from 1 to 10.', err);
+    const ex = numv($('#a_osexp').value), st = numv($('#a_osstill').value);
+    if (isNaN(ex) || ex < 1) return bad('a_osexp', 'Please enter how much you are expecting.', err);
+    if (isNaN(st) || st > wv) return bad('a_osstill', 'Please enter how much you would still need from Wonders if you get it. It cannot be more than ' + naira(wv) + '.', err);
+  }
   return true;
 }
+const moneyPayload = () => { const os = $('#a_os').value === 'Yes'; return {amountNeeded: numv($('#a_amt').value), amountHave: numv($('#a_have').value), amountWonders: numv($('#a_wond').value), otherSource: $('#a_os').value, otherFrom: os ? $('#a_osfrom').value.trim() : '', sure: os ? $('#a_ossure').value : '', expected: os ? numv($('#a_osexp').value) : '', stillNeeded: os ? numv($('#a_osstill').value) : ''}; };
 function askNext() { if (askCheck1()) askStep(2); }
 function askDetails() {
   const details = $$('#a_fields [data-q]').filter(shownIn2).map(i => ({q: i.dataset.q, a: i.value.trim()}));
@@ -739,28 +782,37 @@ function askDetails() {
   return details;
 }
 function askReview() {
-  if (!askCheck1()) { askStep(1); askCheck1(); return; }
+  if (!editCtx && !askCheck1()) { askStep(1); askCheck1(); return; }
   if (!askCheck2()) return;
   const sc = school($('#a_school').value) || {};
   const rows = [['Name', $('#a_name').value.trim()], ['WhatsApp', $('#a_wa').value.trim()], ['Email', $('#a_email').value.trim()], ['School', $('#a_school').value === 'OTHER' ? $('#a_other').value.trim() : (sc.name || '')], ['Level', $('#a_level').value], ['How you heard', selVal('a_heard')], ['What you need', $('#a_need').value]];
   askDetails().filter(d => d.q !== 'Which school').forEach(d => rows.push([d.q, d.a]));
+  rows.push(['Amount needed', naira(numv($('#a_amt').value))], ['You have', naira(numv($('#a_have').value))], ['You need Wonders to help with', naira(numv($('#a_wond').value))]);
+  if ($('#a_os').value === 'Yes') rows.push(['Other money expected', naira(numv($('#a_osexp').value)) + ' from ' + $('#a_osfrom').value.trim() + ' (sure: ' + $('#a_ossure').value + '/10)'], ['Still needed from Wonders if it comes', naira(numv($('#a_osstill').value))]); else rows.push(['Other money expected', 'No']);
   rows.push(['Your story', $('#a_story').value.trim()]);
   $('#a_sum').replaceChildren(sumList(rows)); askStep(3);
 }
 async function sendAsk() {
   const err = $('#a_err'); err.textContent = '';
-  if (!askCheck1()) { askStep(1); askCheck1(); return; }
+  if (!editCtx && !askCheck1()) { askStep(1); askCheck1(); return; }
   if (!askCheck2()) { askStep(2); askCheck2(); return; }
   clearBads($('#a_s3'));
+  if (editCtx) {
+    const btn = $('#a_btn'); busy(btn, true);
+    const r = await api('askedit', Object.assign({ref: editCtx.ref, t: editCtx.t, level: $('#a_level').value, need: $('#a_need').value, details: askDetails().concat(editCtx.keep), story: $('#a_story').value}, moneyPayload()));
+    busy(btn, false);
+    if (!r.ok) { err.textContent = r.error || 'Something went wrong. Please try again.'; if (r.closed) $('#askform').style.display = 'none'; return; }
+    askStep(2); $('#a_err').textContent = ''; notice('Your Ask has been updated', 'We emailed you a copy. You can keep editing until the 24 hours are over.'); return;
+  }
   if (!$('#a_c1').checked) return bad('a_c1', 'Please tick both confirmations.', err);
   if (!$('#a_c2').checked) return bad('a_c2', 'Please tick both confirmations.', err);
   const code = $('#a_school').value, name = $('#a_name').value.trim(), wa = $('#a_wa').value.trim(), email = $('#a_email').value.trim().toLowerCase(), need = $('#a_need').value;
   const details = askDetails();
   const btn = $('#a_btn'); busy(btn, true);
-  const r = await api('ask', {school: code, name, whatsapp: wa, email, level: $('#a_level').value, need, details, story: $('#a_story').value, howHeard: selVal('a_heard'), crowdfundRequest: crowdReq, consent1: true, consent2: true, hp: $('#a_hp').value});
+  const r = await api('ask', Object.assign({school: code, name, whatsapp: wa, email, level: $('#a_level').value, need, details, story: $('#a_story').value, howHeard: selVal('a_heard'), crowdfundRequest: crowdReq, consent1: true, consent2: true, hp: $('#a_hp').value}, moneyPayload()));
   busy(btn, false);
   if (!r.ok) { err.textContent = (r.offline ? 'Asks cannot be sent from this page yet. ' : (r.error || 'Something went wrong. ')) + (r.network || !r.error ? 'You can also WhatsApp ' + ($('#emno').textContent) + '.' : ''); return; }
-  clearDraft('ask');
+  clearDraft('ask'); $('#edit_note').style.display = 'block';
   $('#ref').textContent = r.ref; $('#chk_ref').value = r.ref;
   const s = school(code) || {}; const num = r.emergency || s.whatsapp || '09134450648';
   $('#emno2').textContent = num; $('#tgdone').href = s.telegram || 'https://t.me/WondersFoundation';
@@ -769,7 +821,21 @@ async function sendAsk() {
   cancelCfReq(); verifyBlock(need, $('#verify_done'));
   $('#askform').style.display = 'none'; $('#askdone').style.display = 'block'; topNow();
 }
-function resetAsk() { $('#askdone').style.display = 'none'; $('#askform').style.display = 'block'; ['#a_story', '#a_need'].forEach(s => $(s).value = ''); $('#a_c1').checked = $('#a_c2').checked = false; cancelCfReq(); renderNeed(); askStep(1); }
+function fmtLeft(m) { const h2 = Math.floor(m / 60), mm = m % 60; return h2 >= 1 ? h2 + ' hour' + (h2 === 1 ? '' : 's') + (mm >= 5 ? ' ' + mm + ' min' : '') : Math.max(mm, 1) + ' minutes'; }
+async function startEdit(ref, t) {
+  go('ask');
+  const r = await apiGet({action: 'askget', ref, t});
+  if (!r.ok) { $('#askform').style.display = 'none'; notice(r.closed ? 'The 24 hours are over' : 'That link is not valid', r.closed ? r.error : (r.offline ? 'Editing is not available on this page.' : (r.error || 'The link may be old or incomplete.'))); return; }
+  editCtx = {ref: r.ref, t, keep: r.details.filter(d => d.q === 'Which school'), left: fmtLeft(r.minutesLeft)};
+  $('#editbar').style.display = 'block'; $('#editbar').replaceChildren(h('b', {}, 'Editing your Ask ' + r.ref), h('br'), 'You can change anything below until ' + r.editUntil + '. Your name, school and contact details stay as they are. To change those, email ' + TEAM_EMAIL + '.');
+  $('#a_back2').style.display = 'none'; $$('#a_s3 .chk').forEach(e => e.style.display = 'none'); $('#a_edit').style.display = 'inline-block'; $('#a_btn').textContent = 'Save changes'; $('#a_btn').dataset.l = 'Save changes';
+  $('#a_level').value = r.level; $('#a_need').value = r.need; renderNeed();
+  r.details.forEach(d => { const el = $$('#a_fields [data-q]').find(i => i.dataset.q === d.q); if (el) { el.value = d.a; if (el.tagName === 'SELECT') el.dispatchEvent(new Event('change')); } });
+  $('#a_story').value = r.story; $('#a_amt').value = r.amountNeeded; $('#a_have').value = r.amountHave; $('#a_wond').value = r.amountWonders; $('#a_wond').dataset.man = '1'; $('#a_osstill').dataset.man = '1';
+  $('#a_os').value = r.otherSource; osChanged();
+  if (r.otherSource === 'Yes') { $('#a_osfrom').value = r.otherFrom; $('#a_ossure').value = String(r.sure); $('#a_osexp').value = r.expected; $('#a_osstill').value = r.stillNeeded; }
+  amtNote(); askStep(2);
+}
 async function checkAsk() {
   const ref = $('#chk_ref').value.trim().toUpperCase(), out = $('#chk_out'); out.replaceChildren();
   if (!/^WF-[A-Z0-9]{4}-\d{2}$/.test(ref)) { out.append(h('p', {class: 'err'}, 'Please enter your reference, like WF-AB3K-01.')); return; }
@@ -777,7 +843,7 @@ async function checkAsk() {
   const r = await apiGet({action: 'status', ref}); busy(btn, false);
   if (!r.ok) { out.append(h('p', {class: 'err'}, r.offline ? 'Checking is not available yet.' : (r.error || 'We could not check right now. Please try again.'))); return; }
   if (!r.found) { out.append(h('p', {}, 'We could not find that reference. Please check it and try again.')); return; }
-  out.append(h('div', {class: 'card', style: 'margin-top:8px'}, h('b', {}, r.label), h('p', {}, r.message)));
+  out.append(h('div', {class: 'card', style: 'margin-top:8px'}, h('b', {}, r.label), h('p', {}, r.message), r.editOpen ? h('p', {}, 'You can still edit your Ask for about ' + r.timeLeft + '. Use the Edit my Ask button in the email we sent you.') : ''));
   if (r.crowdfund) out.append(h('div', {class: 'row'}, h('button', {class: 'btn', onclick: () => { $('#c_ref').value = ref; go('crowd'); }}, 'Add my crowdfund details')));
 }
 
@@ -1074,6 +1140,7 @@ const DRAFTS = {give: '#give', ask: '#ask', partnerform: '#partnerform', crowd: 
 const NOSAVE = ['a_c1', 'a_c2', 'g_hp', 'a_hp', 'p_hp', 'c_hp', 'chk_ref'];
 const dKey = k => 'wf_draft_' + k;
 function saveDraft(k) {
+  if (k === 'ask' && editCtx) return;
   try {
     const d = {t: Date.now()};
     $(DRAFTS[k]).querySelectorAll('input[id],select[id],textarea[id]').forEach(el => { if (!NOSAVE.includes(el.id)) d[el.id] = el.type === 'checkbox' ? el.checked : el.value; });
@@ -1112,6 +1179,7 @@ async function boot() {
   fetch('partner-kit.pdf', {method: 'HEAD'}).then(r => { if (r.ok) $('#kitbtn').style.display = 'inline-block'; }).catch(() => {});
   const q = new URLSearchParams(location.search);
   if (q.get('give')) { const a = +q.get('give'); if (a >= 100) { const preset = amts.some(x => x[0] === a); pickAmt(a, preset); if (!preset) $('#other').value = a; } if (q.get('for')) $('#g_for').value = q.get('for'); if (q.get('often')) { setFreq('regular'); $('#howoften').value = ({termly: 'semester', yearly: 'session'})[q.get('often')] || q.get('often'); } go('give'); }
+  else if (q.get('edit')) { startEdit(q.get('edit'), q.get('t') || ''); }
   else if (q.get('crowdfund')) { $('#c_ref').value = q.get('crowdfund'); go('crowd'); }
   else if (q.get('check')) { go('ask'); $('#checkbox').open = true; $('#chk_ref').value = q.get('check'); checkAsk(); }
   else if (q.get('cf')) go('crowdfunds');
